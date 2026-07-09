@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrestaMágico - Tu Compañero Digital de Crédito</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#8DDE4D;
+  --primary-dark:#6BC435;
+  --primary-darker:#55A028;
+  --bg:#FFFFFF;
+  --dark-bg:#0D1B2A;
+  --dark-bg2:#1a3a1a;
+  --text-dark:#1a1a2e;
+  --text-gray:#555566;
+  --card-bg:#F8FFF2;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--text-dark);background:var(--bg);overflow-x:hidden}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all .3s ease;backdrop-filter:blur(0px)}
+nav.scrolled{background:rgba(13,27,42,.95);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-logo{font-size:1.5rem;font-weight:800;color:var(--primary);text-decoration:none;letter-spacing:-0.5px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;opacity:.85}
+.nav-links a:hover{color:var(--primary);opacity:1}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,27,42,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#fff;text-decoration:none;font-size:1.4rem;font-weight:600;transition:color .2s}
+.mobile-menu a:hover{color:var(--primary)}
+
+/* HERO */
+#inicio{min-height:100vh;background:linear-gradient(135deg,#0D1B2A 0%,#1a3a1a 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem}
+.hero-content{text-align:center;z-index:2;max-width:700px}
+.hero-title{font-size:clamp(3rem,8vw,6rem);font-weight:900;color:var(--primary);line-height:1.05;margin-bottom:1rem;text-shadow:0 0 40px rgba(141,222,77,.3)}
+.hero-sub{font-size:clamp(1.1rem,3vw,1.6rem);color:#e0e0e0;margin-bottom:.5rem;font-weight:300}
+.hero-desc{font-size:clamp(1rem,2.5vw,1.2rem);color:var(--primary);margin-bottom:2.5rem;font-weight:500}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:.9rem 2.2rem;background:var(--primary);color:#0D1B2A;border:none;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(141,222,77,.4)}
+.btn-outline{padding:.9rem 2.2rem;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+
+/* Floating coins */
+.floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coin{position:absolute;font-size:2rem;animation:floatCoin linear infinite;opacity:.18}
+.coin:nth-child(1){left:5%;animation-duration:12s;animation-delay:0s;top:80%}
+.coin:nth-child(2){left:15%;animation-duration:16s;animation-delay:-3s;top:70%}
+.coin:nth-child(3){left:30%;animation-duration:14s;animation-delay:-5s;top:90%}
+.coin:nth-child(4){left:55%;animation-duration:11s;animation-delay:-2s;top:85%}
+.coin:nth-child(5){left:70%;animation-duration:15s;animation-delay:-7s;top:75%}
+.coin:nth-child(6){left:85%;animation-duration:13s;animation-delay:-4s;top:80%}
+.coin:nth-child(7){left:90%;animation-duration:17s;animation-delay:-9s;top:95%}
+.coin:nth-child(8){left:42%;animation-duration:10s;animation-delay:-1s;top:88%}
+@keyframes floatCoin{0%{transform:translateY(0) rotate(0deg);opacity:.18}50%{opacity:.28}100%{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+
+/* FEATURES */
+#features{padding:6rem 2rem;background:var(--bg)}
+.section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:.8rem;color:var(--text-dark)}
+.section-title span{color:var(--primary)}
+.section-sub{text-align:center;color:var(--text-gray);font-size:1rem;margin-bottom:3.5rem;max-width:560px;margin-left:auto;margin-right:auto}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.card{background:var(--card-bg);border-radius:20px;padding:2rem;border:1.5px solid rgba(141,222,77,.2);transition:all .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-dark))}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(141,222,77,.15);border-color:rgba(141,222,77,.5)}
+.card-icon{font-size:2.5rem;margin-bottom:1rem}
+.card-title{font-size:1.15rem;font-weight:700;margin-bottom:.6rem;color:var(--text-dark)}
+.card-text{color:var(--text-gray);font-size:.92rem;line-height:1.65}
+
+/* STEPS */
+#steps{padding:6rem 2rem;background:linear-gradient(135deg,#0D1B2A 0%,#1a3a1a 100%)}
+#steps .section-title{color:#fff}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;max-width:1000px;margin:0 auto}
+.step-card{text-align:center;padding:2rem}
+.step-num{font-size:4rem;font-weight:900;color:var(--primary);opacity:.5;line-height:1;margin-bottom:.5rem}
+.step-title{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.8rem}
+.step-text{color:rgba(255,255,255,.7);font-size:.93rem;line-height:1.65}
+
+/* NOSOTROS */
+#nosotros{padding:6rem 2rem;background:var(--bg)}
+.nosotros-inner{max-width:900px;margin:0 auto}
+.nosotros-para{color:var(--text-gray);font-size:1rem;line-height:1.8;margin-bottom:2rem}
+.vision-box{border-left:4px solid var(--primary);background:var(--card-bg);padding:1.5rem 2rem;border-radius:0 16px 16px 0;margin-bottom:3rem}
+.vision-box strong{color:var(--text-dark);font-size:1.05rem}
+.vision-box p{color:var(--text-gray);margin-top:.5rem;line-height:1.7;font-size:.95rem}
+.advantages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.adv-card{padding:1.5rem;border-radius:16px;background:var(--card-bg);border:1px solid rgba(141,222,77,.2);transition:all .3s}
+.adv-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(141,222,77,.12)}
+.adv-icon{font-size:2rem;margin-bottom:.8rem}
+.adv-title{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--text-dark)}
+.adv-text{color:var(--text-gray);font-size:.9rem;line-height:1.65}
+
+/* FAQ */
+#faq{padding:6rem 2rem;background:#f9fafb}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq-item{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e8e8ee;transition:box-shadow .3s}
+.faq-item.open{box-shadow:0 6px 24px rgba(141,222,77,.15)}
+.faq-q{width:100%;text-align:left;padding:1.2rem 1.5rem;background:none;border:none;cursor:pointer;font-size:1rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color .2s}
+.faq-q:hover{color:var(--primary)}
+.faq-arrow{color:var(--primary);font-size:1.2rem;transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-a-inner{padding:0 1.5rem 1.2rem;color:var(--text-gray);font-size:.95rem;line-height:1.75}
+.faq-item.open .faq-a{max-height:400px}
+
+/* PRIVACIDAD */
+#privacidad{padding:6rem 2rem;background:var(--bg)}
+.priv-banner{background:linear-gradient(135deg,#0D1B2A,#1a3a1a);color:#fff;border-radius:20px;padding:3rem 2rem;text-align:center;margin-bottom:3rem;max-width:900px;margin-left:auto;margin-right:auto}
+.priv-banner h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:var(--primary);margin-bottom:.5rem}
+.priv-banner p{opacity:.75;font-size:1rem}
+.priv-doc{max-width:860px;margin:0 auto;color:var(--text-gray);font-size:.95rem;line-height:1.85}
+.priv-doc h3{color:var(--text-dark);font-size:1.15rem;font-weight:700;margin:2rem 0 .8rem;border-bottom:2px solid rgba(141,222,77,.3);padding-bottom:.4rem}
+.priv-doc h4{color:var(--text-dark);font-size:1rem;font-weight:600;margin:1.2rem 0 .4rem}
+.priv-doc p{margin-bottom:.9rem}
+.priv-doc ul{padding-left:1.5rem;margin-bottom:1rem}
+.priv-doc ul li{margin-bottom:.4rem}
+
+/* CONTACTO */
+#contacto{padding:6rem 2rem;background:linear-gradient(135deg,#0D1B2A 0%,#1a3a1a 100%)}
+#contacto .section-title{color:#fff}
+.contact-intro{text-align:center;color:rgba(255,255,255,.75);max-width:640px;margin:0 auto 3rem;font-size:1rem;line-height:1.7}
+.contact-card{max-width:560px;margin:0 auto;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(141,222,77,.25);border-radius:24px;padding:2.5rem 2rem}
+.contact-row{display:flex;align-items:flex-start;gap:1rem;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.contact-row:last-child{border-bottom:none}
+.contact-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.contact-info{color:rgba(255,255,255,.85)}
+.contact-info strong{display:block;color:#fff;font-size:.85rem;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.contact-info span{font-size:.95rem;line-height:1.5}
+.contact-info a{color:var(--primary);text-decoration:none}
+.contact-info a:hover{text-decoration:underline}
+
+/* FOOTER */
+footer{background:#050d14;padding:3rem 2rem 2rem;text-align:center;color:rgba(255,255,255,.5)}
+.footer-logo{font-size:1.6rem;font-weight:800;color:var(--primary);margin-bottom:1rem}
+.footer-info{font-size:.85rem;line-height:1.8;max-width:600px;margin:0 auto 1rem}
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,.08);margin:1.5rem auto;max-width:400px}
+.footer-copy{font-size:.82rem;opacity:.5}
+
+/* FADE IN ANIMATION */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:.8rem 1.2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #inicio{padding:5rem 1.5rem 3rem}
+  .hero-btns{flex-direction:column;align-items:center}
+  .cards-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .advantages-grid{grid-template-columns:1fr}
+  #features,#steps,#nosotros,#faq,#privacidad,#contacto{padding:4rem 1.2rem}
+  .priv-doc{font-size:.88rem}
+}
+@media(max-width:480px){
+  .section-title{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">PrestaMágico ✨</a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#privacidad">Política de Privacidad</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" onclick="closeMobileMenu()">Inicio</a>
+  <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#privacidad" onclick="closeMobileMenu()">Política de Privacidad</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- SECTION 1: INICIO / HERO -->
+<section id="inicio">
+  <div class="floats">
+    <div class="coin">💰</div>
+    <div class="coin">🪙</div>
+    <div class="coin">💵</div>
+    <div class="coin">💰</div>
+    <div class="coin">🪙</div>
+    <div class="coin">💸</div>
+    <div class="coin">💵</div>
+    <div class="coin">🪙</div>
+  </div>
+  <div class="hero-content fade-in">
+    <h1 class="hero-title">PrestaMágico</h1>
+    <p class="hero-sub">Tu compañero digital de crédito</p>
+    <p class="hero-desc">rápido, seguro y al alcance de tu mano. ✨</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Descargar App</a>
+      <a href="#nosotros" class="btn-outline">Saber Más</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <h2 class="section-title fade-in">¿Por qué elegir <span>PrestaMágico</span>?</h2>
+  <p class="section-sub fade-in">Diseñado para que obtengas el crédito que necesitas de forma simple y rápida.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <div class="card-icon">⚡</div>
+      <h3 class="card-title">Desembolso Rápido</h3>
+      <p class="card-text">Una vez aprobada tu solicitud, el dinero llegará a tu cuenta bancaria o billetera digital en minutos.</p>
+    </div>
+    <div class="card fade-in">
+      <div class="card-icon">📱</div>
+      <h3 class="card-title">100% en Línea</h3>
+      <p class="card-text">Sin necesidad de ir a una tienda física o hacer largas filas; todo el proceso se realiza a través de la app, ahorrando tu tiempo y esfuerzo.</p>
+    </div>
+    <div class="card fade-in">
+      <div class="card-icon">🔒</div>
+      <h3 class="card-title">Cifrado Seguro</h3>
+      <p class="card-text">Utilizamos tecnología de seguridad de nivel bancario y encriptación avanzada para proteger tu información personal y datos.</p>
+    </div>
+    <div class="card fade-in">
+      <div class="card-icon">📅</div>
+      <h3 class="card-title">Plazos Flexibles</h3>
+      <p class="card-text">Ofrecemos múltiples opciones de plazos de reembolso que se adaptan perfectamente a tu situación financiera actual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 STEPS -->
+<section id="steps">
+  <h2 class="section-title fade-in" style="color:#fff;margin-bottom:3.5rem">3 Pasos para Solicitar</h2>
+  <div class="steps-grid">
+    <div class="step-card fade-in">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Descarga y Regístrate</h3>
+      <p class="step-text">Descarga la app PrestaMágico desde la tienda de aplicaciones y regístrate al instante con tu número de móvil.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Envía tu Solicitud</h3>
+      <p class="step-text">Completa tu información personal básica en el formulario interactivo y sube los documentos requeridos.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Recibe el Dinero</h3>
+      <p class="step-text">Nuestro sistema revisa rápidamente tu perfil y, una vez aprobado, los fondos se desembolsan inmediatamente en tu cuenta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: NOSOTROS -->
+<section id="nosotros">
+  <div class="nosotros-inner">
+    <h2 class="section-title fade-in" style="text-align:left">Sobre Nosotros</h2>
+    <p class="nosotros-para fade-in" style="margin-top:1.5rem">PROMOTORA DEPORTIVA ESCA SOCIEDAD ANÓNIMA es una empresa de tecnología innovadora con sede en México. No somos una institución financiera tradicional; impulsados por la tecnología y la analítica de datos, nos dedicamos a derribar las barreras de los servicios financieros convencionales y a brindar una verdadera inclusión financiera a más personas en la región.</p>
+    <div class="vision-box fade-in">
+      <strong>Nuestra Visión</strong>
+      <p>Nuestra visión es convertirnos en la plataforma de servicios financieros digitales más confiable de Perú, empoderando a cada hogar e individuo con soluciones financieras simples, justas, transparentes y accesibles a través de la tecnología.</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="adv-card fade-in">
+        <div class="adv-icon">🤖</div>
+        <h3 class="adv-title">Impulsado por Tecnología</h3>
+        <p class="adv-text">Utilizamos macrodatos (Big Data) y algoritmos inteligentes para la evaluación de riesgos, logrando decisiones crediticias ultra eficientes, precisas y sin sesgos.</p>
+      </div>
+      <div class="adv-card fade-in">
+        <div class="adv-icon">👤</div>
+        <h3 class="adv-title">El Usuario es lo Primero</h3>
+        <p class="adv-text">Diseñamos experiencias de producto simples e intuitivas y ofrecemos un servicio al cliente profesional, siempre centrándonos en tus necesidades reales.</p>
+      </div>
+      <div class="adv-card fade-in">
+        <div class="adv-icon">🛡️</div>
+        <h3 class="adv-title">Seguridad</h3>
+        <p class="adv-text">Cumplimos estrictamente con las leyes y regulaciones locales peruanas aplicables, priorizando bajo los más altos estándares la seguridad y la privacidad de los datos de todos nuestros usuarios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FAQ -->
+<section id="faq">
+  <h2 class="section-title fade-in">Preguntas Frecuentes</h2>
+  <p class="section-sub fade-in">Todo lo que necesitas saber sobre PrestaMágico</p>
+  <div class="faq-list">
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Qué es PrestaMágico? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">PrestaMágico es una aplicación de préstamos personales en línea, diseñada para operar de manera ágil y 100% legal en Perú.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Cuáles son los montos y plazos de los préstamos? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Ofrecemos montos desde S/ 100 hasta S/ 5,000, con plazos de 91 a 180 días. Los términos específicos y la tasa final varían según el resultado de tu evaluación crediticia.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Cuáles son los requisitos para solicitar un préstamo? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Los requisitos son básicos: ser mayor de 18 años, tener tu DNI peruano vigente y poseer una cuenta bancaria o billetera electrónica propia para recibir el dinero.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Cómo solicito un préstamo? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Solo debes descargar la app oficial, registrarte con tu celular, completar tu información básica en unos minutos y enviar la solicitud. Todo el proceso es completamente en línea.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Cuánto tiempo tarda la aprobación y el desembolso? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Nuestra revisión tecnológica es sumamente rápida. Una vez que tu crédito ha sido aprobado, el dinero se transferirá de inmediato a tu cuenta en cuestión de minutos.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Es seguro usar PrestaMágico? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Sí, totalmente. Utilizamos tecnología de encriptación avanzada y protocolos de protección de datos internacionales para blindar toda tu información personal.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Qué sucede si no puedo pagar a tiempo? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Te recomendamos contactar a nuestro soporte antes de la fecha de vencimiento. Podemos explicarte las opciones disponibles, pero ten en cuenta que los impagos pueden generar recargos por mora e historial negativo.</div></div>
+    </div>
+    <div class="faq-item fade-in">
+      <button class="faq-q">¿Hay algún cargo oculto? <span class="faq-arrow">▼</span></button>
+      <div class="faq-a"><div class="faq-a-inner">No, en absoluto. Todos los cargos (intereses y comisiones aplicables) se muestran de forma clara y detallada en tu contrato digital antes de que decidas aceptarlo.</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 4: POLÍTICA DE PRIVACIDAD -->
+<section id="privacidad">
+  <div class="priv-banner fade-in">
+    <h2>Tu Privacidad es Nuestra Prioridad</h2>
+    <p>Centro de Seguridad PrestaMágico</p>
+  </div>
+  <div class="priv-doc">
+    <h3>Política de privacidad</h3>
+    <p>Bienvenido a PrestaMagico (en adelante, "esta App" o "nosotros"), una plataforma de préstamos conveniente diseñada específicamente para usuarios en México. Entendemos la importancia de proteger su información personal. Por lo tanto, esta Política de Privacidad busca brindarle una explicación clara y transparente sobre cómo recopilamos, usamos, almacenamos, protegemos y compartimos su información personal, así como sobre sus derechos como usuario. Lea esta política detenidamente y confirme que la comprende y acepta antes de usar esta App.</p>
+
+    <h3>1. Información Personal Recopilada</h3>
+    <h4>1.1 Información personal</h4>
+    <p>Para poder usar nuestros servicios de préstamo, recopilamos su información básica de identidad, incluyendo nombre completo, número de identificación oficial (DNI), fecha de nacimiento, género, información de contacto (número de teléfono móvil, dirección de correo electrónico) y datos financieros básicos (trabajo, ingresos, información de cuenta bancaria). Esta información es necesaria para la verificación de identidad, evaluación crediticia y la prestación del servicio de préstamo.</p>
+    <h4>1.2 Mensajes de texto</h4>
+    <p>Con su autorización explícita, podemos acceder a algunos registros de SMS en su dispositivo, con el único propósito de analizar la información financiera relevante contenida en ellos (como notificaciones de transacciones bancarias) para mejorar la precisión de nuestra evaluación crediticia. No leemos ni almacenamos el contenido de sus conversaciones personales. El acceso a los SMS está sujeto a las reglas de permisos del sistema operativo de su dispositivo y a su consentimiento explícito.</p>
+    <h4>1.3 Ubicación</h4>
+    <p>Con su autorización, podemos recopilar la información de ubicación geográfica de su dispositivo (incluyendo datos GPS precisos y ubicación aproximada basada en red). La información de ubicación se utiliza para la verificación de identidad, la prevención del fraude y para cumplir con los requisitos regulatorios locales. Puede revocar el permiso de ubicación en cualquier momento desde la configuración de su dispositivo.</p>
+    <h4>1.4 Contactos de emergencia</h4>
+    <p>Podemos solicitarle que proporcione voluntariamente la información de contacto de una o dos personas de emergencia (como nombre y número de teléfono). Esta información se usa únicamente para contactarle a usted cuando no podemos comunicarnos con usted a través de sus canales habituales. No comercializamos ni divulgamos esta información a terceros.</p>
+    <h4>1.5 Información del dispositivo</h4>
+    <p>Recopilamos información técnica sobre el dispositivo que utiliza para acceder a la App, incluyendo modelo del dispositivo, sistema operativo y versión, identificadores únicos del dispositivo (como IMEI, Android ID), información de red y datos de rendimiento de la App. Esta información se utiliza para garantizar el correcto funcionamiento de la App, la seguridad de la cuenta y la prevención del fraude.</p>
+    <h4>1.6 Aplicaciones instaladas</h4>
+    <p>Con su autorización, podemos recopilar una lista de las aplicaciones instaladas en su dispositivo. Esta información se analiza para ayudar a evaluar el riesgo crediticio y detectar comportamientos potencialmente fraudulentos. Procesamos esta información únicamente con fines de análisis de riesgos y no la compartimos con terceros no relacionados.</p>
+    <h4>1.7 Cámara</h4>
+    <p>Necesitamos acceso a la cámara de su dispositivo para que usted pueda tomar fotografías de sus documentos de identidad y para la verificación facial en vivo (detección de vida). Este proceso es necesario para verificar que el solicitante es una persona real y que los documentos presentados son auténticos. No accedemos a su cámara sin su consentimiento activo y visible.</p>
+
+    <h3>2. Almacenamiento y Protección de la Información</h3>
+    <h4>2.1 Ubicación de Almacenamiento</h4>
+    <p>Su información personal recopilada a través de esta App se almacena en servidores seguros ubicados en México. Si es necesario transferir datos a nivel internacional para el procesamiento técnico, nos aseguramos de que dicha transferencia cumpla con las leyes de protección de datos aplicables y de que existan salvaguardas adecuadas.</p>
+    <h4>2.2 Periodo de Almacenamiento</h4>
+    <p>Conservamos su información personal durante el tiempo necesario para la prestación del servicio y el cumplimiento de las obligaciones legales, generalmente no más de 5 años después de la finalización de la relación contractual, salvo que la ley exija un periodo diferente. Una vez que expire el periodo de retención, eliminaremos o anonimizaremos su información de forma segura.</p>
+
+    <h3>3. Cómo Usamos y Procesamos su Información</h3>
+    <p>Utilizamos su información personal para los siguientes propósitos:</p>
+    <ul>
+      <li><strong>Provisión de Servicios Esenciales:</strong> Procesar su solicitud de préstamo, gestionar su cuenta, ejecutar desembolsos y cobros, y gestionar el ciclo de vida del préstamo.</li>
+      <li><strong>Verificación de Identidad y Seguridad:</strong> Verificar su identidad, prevenir el fraude, el lavado de dinero y otras actividades ilegales.</li>
+      <li><strong>Servicio al Cliente:</strong> Responder a sus consultas, quejas y solicitudes de soporte.</li>
+      <li><strong>Mejora y Optimización:</strong> Analizar datos de uso para mejorar las funciones de la App, la interfaz de usuario y los modelos de evaluación crediticia.</li>
+      <li><strong>Notificaciones y Comunicación:</strong> Enviarle notificaciones importantes sobre su cuenta, recordatorios de pago y, con su consentimiento, información sobre nuevos productos o servicios.</li>
+      <li><strong>Cumplimiento y Auditoría:</strong> Cumplir con las obligaciones legales y regulatorias aplicables, incluyendo la cooperación con organismos gubernamentales y regulatorios según lo requiera la ley.</li>
+      <li><strong>Seguridad:</strong> Detectar, investigar y prevenir actividades fraudulentas, accesos no autorizados y otras amenazas a la seguridad.</li>
+    </ul>
+
+    <h3>4. Seguridad de la Información</h3>
+    <h4>4.1 Medidas Técnicas</h4>
+    <p>Empleamos medidas de seguridad técnica estándar de la industria, incluyendo cifrado SSL/TLS para la transmisión de datos, cifrado de datos en reposo, controles de acceso estrictos y monitoreo de seguridad continuo para proteger su información personal de accesos no autorizados, divulgación, alteración o destrucción.</p>
+    <h4>4.2 Medidas Administrativas</h4>
+    <p>Limitamos el acceso a la información personal solo a los empleados y contratistas que necesitan acceder a ella para realizar su trabajo. Todo el personal con acceso a datos personales está obligado a cumplir con estrictas políticas de confidencialidad y recibe capacitación periódica en materia de protección de datos.</p>
+    <h4>4.3 Gestión de Terceros</h4>
+    <p>Cuando compartimos información con proveedores de servicios externos (como procesadores de pagos, servicios de verificación de identidad), exigimos contractualmente que implementen medidas de seguridad adecuadas y que utilicen los datos únicamente para los propósitos especificados.</p>
+    <p>A pesar de nuestros esfuerzos, ningún sistema de seguridad es impenetrable. En caso de una brecha de seguridad que afecte significativamente sus derechos e intereses, le notificaremos de acuerdo con los requisitos legales aplicables.</p>
+
+    <h3>5. Derechos del Usuario (Acceder, Modificar y Eliminar Información Personal)</h3>
+    <p>De acuerdo con las leyes de protección de datos aplicables, usted tiene los siguientes derechos (derechos ARCO) con respecto a su información personal:</p>
+    <ul>
+      <li><strong>Derecho de Acceso:</strong> Tiene derecho a solicitar una copia de la información personal que tenemos sobre usted.</li>
+      <li><strong>Rectificación:</strong> Tiene derecho a solicitar la corrección de información personal inexacta o incompleta que tengamos sobre usted.</li>
+      <li><strong>Cancelación:</strong> Tiene derecho a solicitar la eliminación de su información personal cuando ya no sea necesaria para los fines para los que fue recopilada, o cuando retire su consentimiento (sujeto a excepciones legales).</li>
+      <li><strong>Oposición:</strong> Tiene derecho a oponerse al procesamiento de su información personal en determinadas circunstancias.</li>
+    </ul>
+    <p>Para ejercer cualquiera de estos derechos, envíenos un correo electrónico a <a href="mailto:help@promotoramx.com">help@promotoramx.com</a> con el asunto "Solicitud de Derechos ARCO". Responderemos a su solicitud dentro de los 15 días naturales siguientes a su recepción, conforme a lo establecido por la ley.</p>
+
+    <h3>6. Cookies</h3>
+    <p>Nuestra App puede utilizar tecnologías de seguimiento similares a las cookies para mejorar su experiencia de usuario, recordar sus preferencias y analizar el uso de la App. Puede gestionar o deshabilitar estas tecnologías a través de la configuración de su dispositivo o de la App, aunque esto puede afectar a algunas funcionalidades.</p>
+
+    <h3>7. Responsabilidad por Incumplimiento de la Política</h3>
+    <p>Si se determina que nosotros hemos violado esta Política de Privacidad o las leyes de protección de datos aplicables, asumiremos la responsabilidad legal correspondiente conforme a la legislación vigente. Si usted viola esta política (por ejemplo, proporcionando información falsa), también puede incurrir en responsabilidades legales. Nos reservamos el derecho de tomar las medidas legales apropiadas en respuesta a dichas violaciones.</p>
+
+    <h3>8. Cambios en la Política de Privacidad</h3>
+    <p>Podemos actualizar esta Política de Privacidad ocasionalmente para reflejar cambios en nuestras prácticas, en los servicios que ofrecemos, o en los requisitos legales. Cuando realicemos cambios materiales, le notificaremos a través de un aviso prominente en la App o por correo electrónico antes de que los cambios entren en vigor. Le recomendamos revisar esta política periódicamente. El uso continuado de la App después de la notificación de cambios constituirá su aceptación de los cambios.</p>
+
+    <h3>9. Contáctenos</h3>
+    <p>Si tiene alguna pregunta, inquietud o solicitud relacionada con esta Política de Privacidad o con el tratamiento de su información personal, no dude en contactarnos:</p>
+    <ul>
+      <li><strong>Correo electrónico:</strong> <a href="mailto:help@promotoramx.com">help@promotoramx.com</a></li>
+      <li><strong>Horario de atención:</strong> Hora de México, lunes a viernes, 9:00 a.m. a 6:00 p.m.</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- SECTION 5: CONTACTO -->
+<section id="contacto">
+  <h2 class="section-title fade-in" style="color:#fff">Contacto</h2>
+  <p class="contact-intro fade-in">Si tienes alguna pregunta, inquietud o necesitas soporte con tu crédito, no dudes en contactarnos. Nuestro equipo está listo para ayudarte:</p>
+  <div class="contact-card fade-in">
+    <div class="contact-row">
+      <div class="contact-icon">🏢</div>
+      <div class="contact-info">
+        <strong>Empresa</strong>
+        <span>PROMOTORA DEPORTIVA ESCA SOCIEDAD ANÓNIMA</span>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <strong>Correo de Soporte</strong>
+        <span><a href="mailto:help@promotoramx.com">help@promotoramx.com</a></span>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-icon">📍</div>
+      <div class="contact-info">
+        <strong>Dirección Fiscal</strong>
+        <span>AV. PICACHO AJUSCO 130, INT. 501 COL. JARDINES EN LA MONTAÑA C.P. 14210 TLALPAN, CIUDAD DE MÉXICO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PrestaMágico ✨</div>
+  <div class="footer-info">
+    <strong style="color:rgba(255,255,255,.7)">PROMOTORA DEPORTIVA ESCA SOCIEDAD ANÓNIMA</strong><br>
+    <a href="mailto:help@promotoramx.com" style="color:var(--primary);text-decoration:none">help@promotoramx.com</a><br>
+    AV. PICACHO AJUSCO 130, INT. 501 COL. JARDINES EN LA MONTAÑA C.P. 14210 TLALPAN, CIUDAD DE MÉXICO
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2025 PrestaMágico. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// HAMBURGER / MOBILE MENU
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Open clicked if was closed
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// FADE IN ON SCROLL
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => observer.observe(el));
+
+// Trigger hero immediately since it's in viewport on load
+document.querySelectorAll('#inicio .fade-in').forEach(el => el.classList.add('visible'));
+</script>
+</body>
+</html>
